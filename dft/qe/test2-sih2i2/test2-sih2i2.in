@@ -81,9 +81,9 @@ CELL_PARAMETERS angstrom
    0.0 15.0  0.0
    0.0  0.0 15.0
 ATOMIC_SPECIES
-  Si  28.0855  Si.pbe-n-kjpaw_psl.1.0.0.UPF
-  H    1.0079  H.pbe-rrkjus_psl.1.0.0.UPF
-  I  126.9045  I.pbe-n-kjpaw_psl.1.0.0.UPF
+  Si  28.0855  Si.pbe-n-rrkjus_psl.1.0.0.UPF
+  H    1.0079  H_ONCV_PBE-1.0.oncvpsp.upf
+  I  126.9045  I.nc.z_17.oncvpsp4.sg15.v0.upf
 ATOMIC_POSITIONS angstrom
   Si  7.5000  7.5000  7.5000
   H   8.3545  8.3545  8.3545

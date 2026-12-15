@@ -62,9 +62,13 @@ number, not the total energy.
 ## Environment (confirmed 2026-12-10)
 
 - Quantum ESPRESSO 7.5, MPI build, Linux workstation, 48 cores, 180 GB RAM.
-- Pseudopotentials: one consistent SSSP PBE set for Si, N, H, I.
-  Test 1: `Si.pbe-n-kjpaw_psl.1.0.0.UPF` (change the name in the input
-  if the downloaded file differs).
+- Pseudopotentials: SSSP 1.3.0 PBE Precision tarball downloaded and extracted to `dft/qe/pseudo/`.
+  Three PP files present (matched to input files):
+  - `Si.pbe-n-rrkjus_psl.1.0.0.UPF` (Si)
+  - `H_ONCV_PBE-1.0.oncvpsp.upf` (H)
+  - `I.nc.z_17.oncvpsp4.sg15.v0.upf` (I)
+  Note: tarball PP filenames differ from the original `1.0.0` suggestions in the input
+  files; `ATOMIC_SPECIES` lines in both Test 1 and Test 2 inputs were updated to match.
 - Workstation is company-internal; results stay there, summaries go here.
 
 ## Files
@@ -77,7 +81,8 @@ number, not the total energy.
 - `dft/qe/test1-si-bulk/test1-si-bulk.in` — Test 1 input (plain PBE, 40 Ry, 8×8×8).
 - `dft/qe/test2-sih2i2/test2-sih2i2.in` — Test 2 input (PBE-D3(BJ), 50 Ry, Gamma,
   15 Å box). Run only after Test 1 passes.
-- `dft/qe/pseudo/` — PP library (empty, add SSSP PBE `.UPF` files before running).
+- `dft/qe/pseudo/` — PP library: `Si.pbe-n-rrkjus_psl.1.0.0.UPF`, `H_ONCV_PBE-1.0.oncvpsp.upf`,
+  `I.nc.z_17.oncvpsp4.sg15.v0.upf` (SSSP 1.3.0 PBE Precision).
 - `dft/qe/test3-sin-slab-nh2/` — reserved for Test 3 slab build.
 - `dft/qe/notes.md` — results log placeholder.
 - `md/MD_protocol.md` — repo MD protocol (LAMMPS/ReaxFF, 723 K).
@@ -91,6 +96,7 @@ number, not the total energy.
 
 ## Activity log (newest first)
 
+- 2026-12-15 — Hermes Agent: 下載並解壓 SSSP 1.3.0 PBE Precision PP tarball 到 `dft/qe/pseudo/`；保留 Si、H、I 三個 `.UPF`，刪除多餘檔案；將兩個輸入檔的 `ATOMIC_SPECIES` 行改為與 tarball 實際檔名匹配（Si: `pbe-n-rrkjus_psl`，H: `H_ONCV_PBE-1.0.oncvpsp`，I: `I.nc.z_17.oncvpsp4.sg15`）。PP 已就緒，Test 1 可在工作站運行。
 - 2026-12-11 — Hermes Agent: 建立 `src/` 與 `tests/` 套件骨架；按 `qe-step-by-step-guide.md` 0-3 重新布局 `dft/qe/`（`pseudo/`、`test1-si-bulk/`、`test2-sih2i2/`、`test3-sin-slab-nh2/`、`notes.md`），將 Test 1 + Test 2 `.in` 複製進對應子目錄。Test 1 尚未運行。
 - 2026-12-10 — Muse: prepared Test 1 + Test 2 inputs, starter plan and
   step-by-step guide. Created this file and moved the four QE files into
