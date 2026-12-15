@@ -43,7 +43,7 @@ DFT → MD → DSMC → KMC (see `AGENTS.md` and `README.md`).
 
 | Step | Status | Note |
 |------|--------|------|
-| Test 1 — Si bulk SCF + convergence | NOT RUN | Input ready: `dft/qe/test1-si-bulk.in`. Next: run on workstation, then cutoff sweep 30/40/50/60 Ry and k-point sweep 6/8/10. Pass: < ~1 meV/atom between steps. |
+| Test 1 — Si bulk SCF + convergence | NOT RUN | Input ready: `dft/qe/test1-si-bulk/test1-si-bulk.in`. Next: run on workstation, then cutoff sweep 30/40/50/60 Ry and k-point sweep 6/8/10. Pass: < ~1 meV/atom between steps. |
 | Test 2 — SiH2I2 gas relax | READY, BLOCKED on Test 1 | Input ready: `dft/qe/test2-sih2i2.in`. Do not run until Test 1 passes. Gives E(P41 gas), the reference for all E_ads. |
 | Test 3 — small NH2 SiN slab | NOT STARTED | Build with ASE or VESTA from a β-Si3N4 CIF; thin slab, 15–20 Å vacuum, bottom 2 layers fixed. |
 | Full slab (3×3 / 4×4) + adsorption | NOT STARTED | After Milestone 1 (Tests 1–3) passes. |
@@ -74,9 +74,12 @@ number, not the total energy.
   criteria, time estimates.
 - `dft/qe/qe-step-by-step-guide.md` — detailed self-checking guide for
   Tests 1–3 (what to run, what to look for, what counts as passing).
-- `dft/qe/test1-si-bulk.in` — Test 1 input (plain PBE, 40 Ry, 8×8×8).
-- `dft/qe/test2-sih2i2.in` — Test 2 input (PBE-D3(BJ), 50 Ry, Gamma,
+- `dft/qe/test1-si-bulk/test1-si-bulk.in` — Test 1 input (plain PBE, 40 Ry, 8×8×8).
+- `dft/qe/test2-sih2i2/test2-sih2i2.in` — Test 2 input (PBE-D3(BJ), 50 Ry, Gamma,
   15 Å box). Run only after Test 1 passes.
+- `dft/qe/pseudo/` — PP library (empty, add SSSP PBE `.UPF` files before running).
+- `dft/qe/test3-sin-slab-nh2/` — reserved for Test 3 slab build.
+- `dft/qe/notes.md` — results log placeholder.
 - `md/MD_protocol.md` — repo MD protocol (LAMMPS/ReaxFF, 723 K).
 
 ## Agents
@@ -88,6 +91,7 @@ number, not the total energy.
 
 ## Activity log (newest first)
 
+- 2026-12-11 — Hermes Agent: 建立 `src/` 與 `tests/` 套件骨架；按 `qe-step-by-step-guide.md` 0-3 重新布局 `dft/qe/`（`pseudo/`、`test1-si-bulk/`、`test2-sih2i2/`、`test3-sin-slab-nh2/`、`notes.md`），將 Test 1 + Test 2 `.in` 複製進對應子目錄。Test 1 尚未運行。
 - 2026-12-10 — Muse: prepared Test 1 + Test 2 inputs, starter plan and
   step-by-step guide. Created this file and moved the four QE files into
   `dft/qe/` as the canonical shared copies. Test 1 not yet run.
