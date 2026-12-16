@@ -39,12 +39,12 @@ DFT → MD → DSMC → KMC (see `AGENTS.md` and `README.md`).
 - (none — claim work here before starting, e.g.
   `Hermes: Test 1 cutoff sweep, started 2026-12-11`)
 
-## Current status (updated 2026-12-10)
+## Current status (updated 2026-12-16)
 
 | Step | Status | Note |
 |------|--------|------|
 | Test 1 — Si bulk SCF + convergence | NOT RUN | Input ready: `dft/qe/test1-si-bulk/test1-si-bulk.in`. Next: run on workstation, then cutoff sweep 30/40/50/60 Ry and k-point sweep 6/8/10. Pass: < ~1 meV/atom between steps. |
-| Test 2 — SiH2I2 gas relax | READY, BLOCKED on Test 1 | Input ready: `dft/qe/test2-sih2i2.in`. Do not run until Test 1 passes. Gives E(P41 gas), the reference for all E_ads. |
+| Test 2 — SiH2I2 gas relax | READY, BLOCKED on Test 1 | Input ready: `dft/qe/test2-sih2i2/test2-sih2i2.in`. Do not run until Test 1 passes. Gives E(P41 gas), the reference for all E_ads. |
 | Test 3 — small NH2 SiN slab | NOT STARTED | Build with ASE or VESTA from a β-Si3N4 CIF; thin slab, 15–20 Å vacuum, bottom 2 layers fixed. |
 | Full slab (3×3 / 4×4) + adsorption | NOT STARTED | After Milestone 1 (Tests 1–3) passes. |
 | NEB barriers (P41 + NH2, then NH) | NOT STARTED | After adsorption energies. 6 images × 8 cores first pass. |
@@ -59,16 +59,23 @@ number, not the total energy.
 |------|------|--------|----------|-------------|--------|
 | — | — | — | — | — | No runs yet (2026-12-10). |
 
-## Environment (confirmed 2026-12-10)
+## Environment (QE confirmed 2026-12-10; PP decided 2026-12-16)
 
 - Quantum ESPRESSO 7.5, MPI build, Linux workstation, 48 cores, 180 GB RAM.
-- Pseudopotentials: SSSP 1.3.0 PBE Precision tarball downloaded and extracted to `dft/qe/pseudo/`.
-  Three PP files present (matched to input files):
-  - `Si.pbe-n-rrkjus_psl.1.0.0.UPF` (Si)
-  - `H_ONCV_PBE-1.0.oncvpsp.upf` (H)
-  - `I.nc.z_17.oncvpsp4.sg15.v0.upf` (I)
-  Note: tarball PP filenames differ from the original `1.0.0` suggestions in the input
-  files; `ATOMIC_SPECIES` lines in both Test 1 and Test 2 inputs were updated to match.
+- Pseudopotentials: **PAW full set** (pslibrary 1.0.0, PBE, kjpaw),
+  decided by Edward 2026-12-16. Files in `dft/qe/pseudo/`:
+  - `Si.pbe-n-kjpaw_psl.1.0.0.UPF` (suggested minimum 44/175 Ry)
+  - `H.pbe-kjpaw_psl.1.0.0.UPF` (note: no `-n`)
+  - `N.pbe-n-kjpaw_psl.1.0.0.UPF` (suggested minimum 44/320 Ry)
+  - `I.pbe-n-kjpaw_psl.1.0.0.UPF` (suggested minimum 36/154 Ry;
+    z_valence = 7, 4d frozen in core — validate with a gas-phase
+    Si-I bond/dissociation test vs the SG15 z=17 file before formal
+    adsorption/NEB)
+  System floor ecutwfc >= 44 Ry, ecutrho >= 320 Ry; working starting
+  point 50/500 Ry, to be confirmed by convergence scans. Gas, slab
+  and NEB must share this PP set, functional and cutoff.
+  Old SSSP 1.3.0 Precision files (Si USPP, H ONCV NCPP, I SG15 NCPP)
+  are archived in `dft/qe/pseudo/obsolete/` for cross-checks only.
 - Workstation is company-internal; results stay there, summaries go here.
 
 ## Files
@@ -78,13 +85,19 @@ number, not the total energy.
   criteria, time estimates.
 - `dft/qe/qe-step-by-step-guide.md` — detailed self-checking guide for
   Tests 1–3 (what to run, what to look for, what counts as passing).
-- `dft/qe/test1-si-bulk/test1-si-bulk.in` — Test 1 input (plain PBE, 40 Ry, 8×8×8).
-- `dft/qe/test2-sih2i2/test2-sih2i2.in` — Test 2 input (PBE-D3(BJ), 50 Ry, Gamma,
-  15 Å box). Run only after Test 1 passes.
-- `dft/qe/pseudo/` — PP library: `Si.pbe-n-rrkjus_psl.1.0.0.UPF`, `H_ONCV_PBE-1.0.oncvpsp.upf`,
-  `I.nc.z_17.oncvpsp4.sg15.v0.upf` (SSSP 1.3.0 PBE Precision).
+- `dft/qe/test1-si-bulk/test1-si-bulk.in` — Test 1 input (plain PBE, PAW, 50/500 Ry, 8×8×8).
+- `dft/qe/test2-sih2i2/test2-sih2i2.in` — Test 2 input (PBE-D3(BJ), PAW,
+  50/500 Ry, Gamma, 15 Å box). Run only after Test 1 passes.
+- `dft/qe/pseudo/` — PAW PP library (Si/H/N/I kjpaw, see Environment);
+  `pseudo/obsolete/` holds the archived SSSP Precision files.
+- `dft/qe/cutoff-cheatsheet.md` — cutoff/PP beginner cheatsheet with the
+  PAW filenames and suggested cutoffs.
+- `dft/qe/qe-step-by-step-guide-dft-annotated.md` — annotated guide
+  (moved here from repo root 2026-12-16).
+- `dft/qe/obsolete/` — archived stale duplicate Test 1/Test 2 inputs.
+  Do not run them.
 - `dft/qe/test3-sin-slab-nh2/` — reserved for Test 3 slab build.
-- `dft/qe/notes.md` — results log placeholder.
+- `dft/qe/notes.md` — scratch notes; canonical results log is above.
 - `md/MD_protocol.md` — repo MD protocol (LAMMPS/ReaxFF, 723 K).
 
 ## Agents
@@ -95,6 +108,16 @@ number, not the total energy.
   outputs, reports summaries here.
 
 ## Activity log (newest first)
+
+- 2026-12-16 — Edward decided: unify on the PAW full set (pslibrary
+  kjpaw PBE) and fix docs/inputs in one pass. Hermes: added Si/H/N/I
+  PAW UPFs to `dft/qe/pseudo/`, archived SSSP files to
+  `pseudo/obsolete/`, moved annotated guide into `dft/qe/` and fixed
+  UPF terminology (commit 674dbfa8). Muse: Test 1/Test 2 inputs
+  switched to PAW filenames + 50/500 Ry with synced headers, stale
+  duplicate inputs archived to `dft/qe/obsolete/`, cutoff cheatsheet
+  added, test3 placeholder README, this file updated. I PAW z=7
+  (4d frozen) validation test still owed before formal adsorption.
 
 - 2026-12-15 — Hermes Agent: 下載並解壓 SSSP 1.3.0 PBE Precision PP tarball 到 `dft/qe/pseudo/`；保留 Si、H、I 三個 `.UPF`，刪除多餘檔案；將兩個輸入檔的 `ATOMIC_SPECIES` 行改為與 tarball 實際檔名匹配（Si: `pbe-n-rrkjus_psl`，H: `H_ONCV_PBE-1.0.oncvpsp`，I: `I.nc.z_17.oncvpsp4.sg15`）。PP 已就緒，Test 1 可在工作站運行。
 - 2026-12-11 — Hermes Agent: 建立 `src/` 與 `tests/` 套件骨架；按 `qe-step-by-step-guide.md` 0-3 重新布局 `dft/qe/`（`pseudo/`、`test1-si-bulk/`、`test2-sih2i2/`、`test3-sin-slab-nh2/`、`notes.md`），將 Test 1 + Test 2 `.in` 複製進對應子目錄。Test 1 尚未運行。

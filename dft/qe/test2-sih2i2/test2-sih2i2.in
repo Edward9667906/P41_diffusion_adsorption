@@ -9,16 +9,16 @@
 !   section 2-3 of that guide pass for this run.
 !
 ! HOW TO RUN (workstation, MPI build):
-!   1. Download PBE pseudopotentials for Si, H and I from the SAME
-!      SSSP precision library set used for Test 1, and put them in
-!      ./pseudo/ (one level up from the test2-sih2i2/ folder, as in
-!      the guide's folder layout). Suggested names:
+!   1. Pseudopotentials (project decision 2026-12-16: PAW full set,
+!      pslibrary 1.0.0 PBE kjpaw for Si/H/N/I, in dft/qe/pseudo/):
 !        Si.pbe-n-kjpaw_psl.1.0.0.UPF
-!        H.pbe-rrkjus_psl.1.0.0.UPF
-!        I.pbe-n-kjpaw_psl.1.0.0.UPF
-!      If a file you downloaded has a different name, change ONLY the
-!      ATOMIC_SPECIES line below to match the file you actually have.
-!      The name in the file must match the downloaded file exactly.
+!        H.pbe-kjpaw_psl.1.0.0.UPF   (note: no -n in the H name)
+!        I.pbe-n-kjpaw_psl.1.0.0.UPF (z_valence = 7; 4d frozen in
+!        core — validate later vs the SG15 z=17 file in
+!        pseudo/obsolete/ with a Si-I bond/dissociation test)
+!      pseudo_dir = './pseudo' resolves through the symlink in this
+!      folder to ../pseudo. The ATOMIC_SPECIES names below must match
+!      the files in pseudo/ exactly; do not mix in obsolete PP files.
 !   2. cd test2-sih2i2
 !      mpirun -np 4 pw.x -in test2-sih2i2.in > test2-sih2i2.out
 !   3. grep "!    total energy" test2-sih2i2.out
@@ -40,13 +40,13 @@
 !   back into Test 1, and do not change functional between this run
 !   and the later slab + adsorption runs that use its energy.
 !
-! CUTOFF: ecutwfc = 50 Ry / ecutrho = 400 Ry as the starting point
-!   (I is the heaviest element here and usually sets the cutoff).
+! CUTOFF: ecutwfc = 50 Ry / ecutrho = 500 Ry as the starting point
+!   (PAW system floor is 44/320 Ry, set by N in the slab work; the
+!   same cutoff must be used for gas, slab and NEB).
 !   Check it the way the guide says: copy this file, change only
-!   ecutwfc/ecutrho to 40/320 Ry, run again, and compare the relaxed
+!   ecutwfc/ecutrho to 60/600 Ry, run again, and compare the relaxed
 !   total energies. Pass = change < ~1 meV/atom (5 atoms, so total
-!   change < ~0.00037 Ry). If 40 vs 50 Ry differs by more, use 50 Ry
-!   (or higher) for the slab work, not 40 Ry.
+!   change < ~0.00037 Ry) between 50/500 and 60/600.
 !   k-points: Gamma only — a molecule in a 15 Angstrom box needs
 !   no k-point grid. occupations = 'fixed' (molecule, not a solid).
 
@@ -62,7 +62,7 @@
   nat = 5
   ntyp = 3
   ecutwfc = 50.0
-  ecutrho = 400.0
+  ecutrho = 500.0
   input_dft = 'PBE'
   vdw_corr = 'dft-d3'
   dftd3_version = 4
@@ -81,9 +81,9 @@ CELL_PARAMETERS angstrom
    0.0 15.0  0.0
    0.0  0.0 15.0
 ATOMIC_SPECIES
-  Si  28.0855  Si.pbe-n-rrkjus_psl.1.0.0.UPF
-  H    1.0079  H_ONCV_PBE-1.0.oncvpsp.upf
-  I  126.9045  I.nc.z_17.oncvpsp4.sg15.v0.upf
+  Si  28.0855  Si.pbe-n-kjpaw_psl.1.0.0.UPF
+  H    1.0079  H.pbe-kjpaw_psl.1.0.0.UPF
+  I  126.9045  I.pbe-n-kjpaw_psl.1.0.0.UPF
 ATOMIC_POSITIONS angstrom
   Si  7.5000  7.5000  7.5000
   H   8.3545  8.3545  8.3545
