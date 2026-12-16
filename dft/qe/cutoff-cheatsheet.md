@@ -37,11 +37,11 @@ NEB 起終點與 images 必須用同一套 PP、泛函、cutoff，能量差的�
 | 元素 | 檔名 | 建議最低 cutoff (ecutwfc/ecutrho, Ry) |
 |---|---|---|
 | Si | `Si.pbe-n-kjpaw_psl.1.0.0.UPF` | 44/175 |
-| H | `H.pbe-kjpaw_psl.1.0.0.UPF`（注意沒有 -n） | 以 header 為準 |
+| H | `H.pbe-kjpaw_psl.1.0.0.UPF`（注意沒有 -n） | 46/221 |
 | N | `N.pbe-n-kjpaw_psl.1.0.0.UPF` | 44/320 |
 | I | `I.pbe-n-kjpaw_psl.1.0.0.UPF` | 36/154 |
 
-- 系統下限：ecutwfc ≥ 44 Ry、ecutrho ≥ 320 Ry（由 N 決定）。
+- 系統下限：ecutwfc ≥ 46 Ry（由 H 決定）、ecutrho ≥ 320 Ry（由 N 決定）。
   正式計算起點 50/500 Ry，仍須自己掃描確認已在平台上。
 - 選 PAW 的理由：N 對 NCPP 很硬（cutoff 60–90 Ry），PAW 可避開；
   與預建 slab 輸入檔一致；NEB 多 images 時成本較低、力可靠

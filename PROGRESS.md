@@ -65,13 +65,13 @@ number, not the total energy.
 - Pseudopotentials: **PAW full set** (pslibrary 1.0.0, PBE, kjpaw),
   decided by Edward 2026-12-16. Files in `dft/qe/pseudo/`:
   - `Si.pbe-n-kjpaw_psl.1.0.0.UPF` (suggested minimum 44/175 Ry)
-  - `H.pbe-kjpaw_psl.1.0.0.UPF` (note: no `-n`)
+  - `H.pbe-kjpaw_psl.1.0.0.UPF` (note: no `-n`; suggested minimum 46/221 Ry)
   - `N.pbe-n-kjpaw_psl.1.0.0.UPF` (suggested minimum 44/320 Ry)
   - `I.pbe-n-kjpaw_psl.1.0.0.UPF` (suggested minimum 36/154 Ry;
     z_valence = 7, 4d frozen in core — validate with a gas-phase
     Si-I bond/dissociation test vs the SG15 z=17 file before formal
     adsorption/NEB)
-  System floor ecutwfc >= 44 Ry, ecutrho >= 320 Ry; working starting
+  System floor ecutwfc >= 46 Ry (set by H), ecutrho >= 320 Ry (set by N); working starting
   point 50/500 Ry, to be confirmed by convergence scans. Gas, slab
   and NEB must share this PP set, functional and cutoff.
   Old SSSP 1.3.0 Precision files (Si USPP, H ONCV NCPP, I SG15 NCPP)
